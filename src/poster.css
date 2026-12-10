@@ -1,0 +1,174 @@
+/* Direction 005 — graphic project posters, solid ink and hard edges. */
+:root {
+  --bg: #f4f0e6; --panel: #faf7ef; --surface: #fffdf6;
+  --surface-soft: #e7e2d6; --surface-hover: #ded8c9;
+  --ink: #23231f; --muted: #636259; --faint: #777469;
+  --line: #272721; --line-strong: #272721;
+  --accent: #b63f18; --accent-soft: #f9deca;
+  --primary: #fc6c35; --primary-hover: #ff8353; --primary-ink: #20201c;
+  --success: #39704b; --glass: #f4f0e6;
+  --shadow: 5px 5px 0 #272721; --shadow-soft: none;
+}
+:root[data-theme='dark'] {
+  --bg: #20201e; --panel: #292926; --surface: #30302b;
+  --surface-soft: #393932; --surface-hover: #46463e;
+  --ink: #f2efdf; --muted: #c0bcab; --faint: #aba796;
+  --line: #8e8b7c; --line-strong: #d5cfba;
+  --accent: #ff9d6f; --accent-soft: #503425;
+  --primary: #fc804b; --primary-hover: #ff9e73; --primary-ink: #20201c;
+  --success: #a7d29e; --glass: #20201e;
+  --shadow: 5px 5px 0 #080807; --shadow-soft: none;
+}
+.concept-poster { display: flex; flex-direction: column; }
+.concept-poster .main-shell { display: contents; margin: 0; width: 100%; }
+.launch-toolbar { order: 0; width: 100%; max-width: 1320px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 27px 40px; border-bottom: 2px solid var(--ink); }
+.launch-toolbar-brand { display: flex; align-items: center; gap: 11px; font-size: 30px; font-weight: 850; letter-spacing: -1.5px; }
+.poster-brand-symbol { font-size: 40px; line-height: 1; color: var(--accent); }
+.poster-brand-label { font-size: 7px; letter-spacing: 1px; line-height: 1.6; padding-left: 14px; margin-left: 7px; border-left: 1px solid var(--ink); font-weight: 500; }
+.launch-toolbar-actions { display: flex; align-items: center; gap: 18px; }
+.launch-concept-number { font-size: 10px; font-weight: 600; letter-spacing: 1px; }
+.launch-rail { order: 1; width: 100%; max-width: 1320px; padding: 0 40px; margin: auto; }
+.launch-mark, .launch-rail-help { display: none !important; }
+.launch-navigation { display: flex; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--ink); }
+.launch-nav-item { flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 15px 19px; font-size: 11px; border-left: 1px solid var(--ink); }
+.launch-nav-item:last-child { border-right: 1px solid var(--ink); }
+.launch-nav-item svg { width: 14px; height: 14px; }
+.launch-nav-item small { font-size: 9px; margin-left: 5px; opacity: .7; }
+.launch-nav-active { background: var(--ink); color: var(--bg); }
+.launch-nav-item:hover:not(.launch-nav-active) { background: var(--surface-soft); }
+.concept-poster main { order: 2; width: 100%; max-width: 1320px; margin: auto; padding: 38px 40px 0; }
+.launch-dashboard { display: grid; grid-template-columns: minmax(0, 1fr) 260px; border: 2px solid var(--ink); margin-bottom: 39px; }
+.concept-poster .launch-hero { display: block; padding: 30px 34px; min-height: 0; margin: 0; border-radius: 0; border: 0; box-shadow: none; background: none; overflow: visible; }
+.concept-poster .launch-hero::after { display: none; }
+.launch-eyebrow { font-size: 9px; font-weight: 650; letter-spacing: 1.7px; }
+.concept-poster .launch-hero h1 { font-size: clamp(55px, 6vw, 86px); font-weight: 800; letter-spacing: -3.5px; line-height: 1.12; margin: 24px 0; color: var(--ink); }
+.concept-poster .launch-hero h1 > span { display: block; color: var(--accent); }
+.poster-hero-bottom { display: flex; justify-content: space-between; gap: 18px; align-items: flex-end; }
+.concept-poster .launch-hero p { font-size: 11px; line-height: 1.9; margin: 0; color: var(--muted); }
+.concept-poster .launch-hero .add-main { font-size: 11px; padding: 12px 15px; flex-shrink: 0; }
+.concept-poster .overview { display: flex; flex-direction: column; gap: 0; margin: 0; border-left: 2px solid var(--ink); background: #fc6c35; color: #23231f; }
+.concept-poster .stat-card { display: flex; justify-content: space-between; padding: 22px 25px; flex: 1; border: 0; background: none; border-radius: 0; box-shadow: none; color: #23231f; transform: none; }
+.concept-poster .stat-card + .stat-card { border-top: 1px solid #23231f; }
+.concept-poster .stat-card > div:not(.stat-icon) { display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; width: 100%; gap: 18px; }
+.concept-poster .stat-card > div:not(.stat-icon) > span { font-size: 11px; color: #23231f; }
+.concept-poster .stat-card strong { color: #23231f; font-size: 43px; line-height: 1; font-weight: 750; letter-spacing: -2px; margin: 0; }
+.concept-poster .stat-card strong small, .concept-poster .stat-icon, .concept-poster .stat-arrow, .concept-poster .stat-indicator { display: none; }
+.concept-poster .stat-card:hover { background: #ffffff20; }
+.concept-poster .section-title h2 { font-size: 20px; font-weight: 700; }
+.concept-poster .section-title > span { border: 1px solid var(--ink); background: none; color: var(--ink); border-radius: 0; }
+.concept-poster .filter-toolbar { margin-bottom: 28px; }
+.concept-poster .search-box, .concept-poster .select-wrap, .concept-poster .view-toggle { background: none; border: 1px solid var(--ink); border-radius: 0; box-shadow: none; }
+.concept-poster .search-box { height: 43px; }
+.concept-poster .view-toggle button, .concept-poster .theme-picker, .concept-poster .theme-picker button { border-radius: 0; box-shadow: none; }
+.concept-poster .theme-picker { background: none; border: 1px solid var(--ink); }
+.concept-poster .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; counter-reset: posters; }
+.concept-poster .project-card { display: flex; flex-direction: column; padding: 0; border: 2px solid var(--ink); background: var(--panel); border-radius: 0; box-shadow: 5px 5px 0 var(--ink); overflow: visible; counter-increment: posters; }
+.concept-poster .project-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--ink); }
+.launch-card-head { display: flex; align-items: center; gap: 10px; padding: 11px 17px; border-bottom: 2px solid var(--ink); background: var(--surface-soft); }
+.launch-card-head::before { content: counter(posters, decimal-leading-zero) ' /'; color: var(--muted); font-size: 11px; font-weight: 700; margin-right: auto; }
+.launch-app-emblem { width: 26px; height: 26px; background: var(--surface); display: grid; place-items: center; padding: 0; border: 1px solid var(--ink); }
+.concept-poster .project-app-icon { width: 100%; height: 100%; object-fit: contain; border: 0; border-radius: 0; box-shadow: none; margin: 0; }
+.concept-poster .card-type-row { margin: 0; gap: 7px; }
+.concept-poster .project-kind { background: none; border: 0; padding: 0; color: var(--ink); border-radius: 0; font-size: 9px; }
+.concept-poster .card-type-row > span:last-child:not(.project-kind) { display: none; }
+.concept-poster .cover-button { padding: 0; border-radius: 0; overflow: hidden; position: relative; border-bottom: 2px solid var(--ink); }
+.concept-poster .cover { height: 238px; border-radius: 0; }
+.concept-poster .cover-browser-bar { background: var(--surface-soft); }
+.concept-poster .cover-browser-bar span { color: var(--muted); }
+.launch-screen-label { position: absolute; bottom: 13px; right: 13px; display: flex; align-items: center; gap: 8px; background: #fc6c35; color: #23231f; padding: 7px 9px; border: 1px solid #23231f; font-size: 9px; box-shadow: 2px 2px 0 #23231f; }
+.concept-poster .card-body { padding: 19px 22px 0; flex: 1; display: flex; flex-direction: column; }
+.concept-poster .project-title { font-size: 27px; font-weight: 750; letter-spacing: -1px; }
+.concept-poster .card-description { height: 45px; font-size: 12px; line-height: 1.9; margin: 9px 0 15px; }
+.concept-poster .tags { gap: 7px; }
+.concept-poster .tags > span { border: 1px solid var(--line); background: none; color: var(--muted); border-radius: 0; font-size: 9px; padding: 3px 7px; }
+.concept-poster .card-footer { border-top: 1px solid var(--ink); margin-top: 19px; min-height: 45px; }
+.concept-poster .card-open, .concept-poster .online-badge, .concept-poster .run-badge { font-size: 10px; }
+.concept-poster .card-new-tab-row { padding-bottom: 18px; }
+.concept-poster .card-new-tab { min-height: 38px; border: 1px solid var(--ink); color: var(--ink); background: var(--surface-soft); border-radius: 0; font-size: 11px; }
+.concept-poster .card-new-tab:hover { color: var(--primary-ink); background: var(--primary); }
+.concept-poster .card-download { border-radius: 0; border-color: var(--ink); font-size: 10px; }
+.concept-poster .primary { background: var(--primary); color: var(--primary-ink); border: 1px solid var(--ink); border-radius: 0; box-shadow: 3px 3px 0 var(--ink); }
+.concept-poster .primary:hover:not(:disabled) { background: var(--primary-hover); box-shadow: 4px 4px 0 var(--ink); }
+.concept-poster .secondary { border: 1px solid var(--ink); border-radius: 0; box-shadow: none; }
+.concept-poster .add-project-card { border: 2px dashed var(--ink); border-radius: 0; background: none; box-shadow: none; min-height: 450px; }
+.concept-poster .add-project-card > span { border: 1px solid var(--ink); border-radius: 0; background: var(--primary); color: var(--primary-ink); box-shadow: 3px 3px 0 var(--ink); transform: none; }
+.concept-poster .add-project-card strong { font-size: 17px; font-weight: 700; }
+.concept-poster .modal { border: 2px solid var(--ink); border-radius: 0; box-shadow: 8px 8px 0 #00000066; }
+.concept-poster .modal-header { border-bottom: 2px solid var(--ink); }
+.concept-poster .dropdown-menu { border: 1px solid var(--ink); border-radius: 0; box-shadow: 3px 3px 0 var(--ink); }
+.concept-poster .page-footer { border-top: 2px solid var(--ink); font-size: 9px; letter-spacing: 1px; margin-top: 38px; }
+.concept-poster .toast { left: 50%; border-radius: 0; }
+.concept-poster .project-list { grid-template-columns: 1fr; }
+.concept-poster .project-list .project-card { display: grid; grid-template-columns: 220px minmax(0, 1fr); padding: 0; }
+.concept-poster .project-list .launch-card-head { grid-column: 1 / -1; }
+.concept-poster .project-list .cover-button { width: 100%; height: 100%; min-height: 240px; border: 0; border-right: 2px solid var(--ink); border-radius: 0; }
+.concept-poster .project-list .cover { height: 100%; min-height: 240px; }
+.concept-poster .project-list .card-body { padding: 20px 22px 0; }
+.concept-poster .project-list .card-description { height: auto; -webkit-line-clamp: 2; }
+.concept-poster .project-list .card-new-tab { font-size: 11px; }
+.concept-poster .project-list .add-project-card { min-height: 110px; }
+@media (max-width: 1000px) {
+  .launch-dashboard { grid-template-columns: minmax(0, 1fr) 200px; }
+  .concept-poster .launch-hero { padding: 28px; }
+  .concept-poster .launch-hero h1 { font-size: 64px; }
+  .poster-hero-bottom { align-items: flex-start; flex-direction: column; }
+  .launch-toolbar, .launch-rail { padding-inline: 28px; }
+  .concept-poster main { padding: 30px 28px 0; }
+  .launch-nav-item { padding-inline: 14px; }
+  .concept-poster .project-grid { gap: 24px; }
+  .concept-poster .cover { height: 200px; }
+}
+@media (max-width: 700px) {
+  .launch-dashboard { grid-template-columns: 1fr; }
+  .concept-poster .overview { border-left: 0; border-top: 2px solid var(--ink); flex-direction: row; }
+  .concept-poster .stat-card { padding: 18px 14px; }
+  .concept-poster .stat-card + .stat-card { border-top: 0; border-left: 1px solid #23231f; }
+  .concept-poster .stat-card > div:not(.stat-icon) { flex-direction: column-reverse; align-items: flex-start; gap: 9px; }
+  .concept-poster .stat-card strong { font-size: 35px; }
+  .concept-poster .stat-card > div:not(.stat-icon) > span { font-size: 9px; }
+  .poster-hero-bottom { flex-direction: row; align-items: flex-end; }
+  .concept-poster .project-grid { grid-template-columns: 1fr; }
+  .concept-poster .project-list .project-card { grid-template-columns: 150px minmax(0, 1fr); }
+  .concept-poster .project-list .project-title { font-size: 18px; }
+  .concept-poster .project-list .card-body { padding: 15px 14px 0; }
+  .concept-poster .project-list .card-new-tab { font-size: 8px; }
+}
+@media (max-width: 520px) {
+  .launch-toolbar { padding: 20px 17px; gap: 10px; }
+  .launch-toolbar-brand { font-size: 24px; gap: 7px; }
+  .poster-brand-symbol { font-size: 30px; }
+  .poster-brand-label, .launch-concept-number { display: none; }
+  .launch-toolbar-actions { gap: 8px; }
+  .launch-rail { padding-inline: 17px; }
+  .launch-nav-item { padding: 13px 11px; gap: 5px; font-size: 10px; }
+  .launch-nav-item small { margin-left: 2px; }
+  .concept-poster main { padding: 24px 17px 0; }
+  .concept-poster .launch-hero { padding: 25px 21px; }
+  .concept-poster .launch-hero h1 { font-size: 62px; letter-spacing: -3px; }
+  .launch-eyebrow { font-size: 7px; letter-spacing: 1.4px; }
+  .poster-hero-bottom { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .concept-poster .launch-hero p { font-size: 10px; }
+  .launch-dashboard { margin-bottom: 27px; }
+  .concept-poster .section-title h2 { font-size: 14px; }
+  .concept-poster .scan-button { font-size: 9px; }
+  .concept-poster .project-grid { gap: 25px; }
+  .concept-poster .cover { height: 200px; }
+  .concept-poster .card-body { padding: 17px 17px 0; }
+  .concept-poster .project-title { font-size: 24px; }
+  .concept-poster .card-description { font-size: 11px; height: 42px; }
+  .concept-poster .project-list .project-card { display: flex; }
+  .concept-poster .project-list .cover-button { border: 0; border-bottom: 2px solid var(--ink); min-height: 0; height: auto; }
+  .concept-poster .project-list .cover { height: 120px; min-height: 120px; }
+  .concept-poster .project-list .card-new-tab { font-size: 10px; }
+  .concept-poster .project-list .tags > span { padding: 3px 6px; font-size: 9px; }
+  .concept-poster .add-project-card { min-height: 240px; }
+  .concept-poster .page-footer { font-size: 7px; gap: 15px; line-height: 1.7; }
+}
+@media (max-width: 359px) {
+  .launch-toolbar-actions > .icon-button { display: none; }
+  .concept-poster .launch-hero h1 { font-size: 55px; }
+  .concept-poster .sort-wrap { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .concept-poster *, .concept-poster *::before, .concept-poster *::after { animation: none !important; transition: none !important; }
+}

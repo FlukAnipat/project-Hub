@@ -1,0 +1,202 @@
+/* Concept 02: app-first launchpad / bento workspace. */
+:root {
+  --bg: #f2f4fb; --panel: #fff; --surface: #fff;
+  --surface-soft: #eef0fa; --surface-hover: #e6e9f8;
+  --ink: #202641; --muted: #777e97; --faint: #858ba1;
+  --line: #e4e7f2; --line-strong: #c6cce3;
+  --accent: #6459db; --accent-soft: #efedff;
+  --primary: #6d5ce7; --primary-hover: #5b49d3; --primary-ink: #fff;
+  --success: #368775; --glass: #f2f4fbef;
+  --shadow: 0 12px 35px #3338670c; --shadow-soft: 0 4px 18px #33386706;
+}
+:root[data-theme='dark'] {
+  --bg: #0d101b; --panel: #171c2d; --surface: #1b2134;
+  --surface-soft: #242b42; --surface-hover: #2d3550;
+  --ink: #edf0ff; --muted: #a0a9c3; --faint: #8f9ab7;
+  --line: #2a324b; --line-strong: #465374;
+  --accent: #ada5ff; --accent-soft: #302c54;
+  --primary: #8a79fa; --primary-hover: #9b8bff; --primary-ink: #fff;
+  --success: #86cfb8; --glass: #0d101bef;
+  --shadow: 0 12px 35px #00000020; --shadow-soft: 0 4px 18px #00000012;
+}
+.concept-launch { --rail-width: 88px; }
+.concept-launch .main-shell { margin-left: var(--rail-width); width: calc(100% - var(--rail-width)); }
+.launch-rail { position: fixed; inset: 0 auto 0 0; z-index: 40; width: var(--rail-width); display: flex; align-items: center; flex-direction: column; background: var(--panel); border-right: 1px solid var(--line); padding: 25px 10px; }
+.launch-mark { display: grid; place-items: center; width: 45px; height: 45px; background: var(--primary); color: #fff; border-radius: 15px; box-shadow: 0 7px 18px #6d5ce72b; }
+.launch-navigation { display: flex; flex-direction: column; gap: 9px; margin-top: 37px; width: 100%; }
+.launch-nav-item { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 62px; color: var(--muted); border-radius: 14px; }
+.launch-nav-item span { font-size: 9px; }
+.launch-nav-item small { position: absolute; right: 7px; top: 5px; font-size: 8px; color: var(--faint); }
+.launch-nav-item:hover, .launch-nav-active { color: var(--accent); background: var(--accent-soft); }
+.launch-rail-help { margin-top: auto; }
+.launch-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1390px; margin: auto; padding: 26px 38px 20px; }
+.launch-toolbar-brand { font-size: 21px; font-weight: 700; letter-spacing: -.7px; }
+.launch-toolbar-brand > span { display: block; font-size: 10px; color: var(--muted); margin-top: 3px; font-weight: 400; letter-spacing: 0; }
+.launch-toolbar-actions { display: flex; align-items: center; gap: 16px; }
+.launch-concept-number { font-size: 8px; letter-spacing: 1.8px; color: var(--faint); }
+.launch-avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 12px; color: var(--accent); background: var(--accent-soft); font-size: 13px; font-weight: 600; }
+.concept-launch main { max-width: 1390px; padding: 12px 38px 0; margin: auto; }
+.launch-dashboard { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(260px, 1fr); gap: 22px; margin-bottom: 35px; }
+.concept-launch .launch-hero { display: flex; align-items: center; min-height: 244px; padding: 30px; margin: 0; border: 0; border-radius: 23px; background: linear-gradient(115deg, #6c59e6, #8977ed); color: #fff; box-shadow: none; overflow: hidden; }
+.concept-launch .launch-hero::after { display: none; }
+.launch-hero-copy { position: relative; z-index: 2; }
+.launch-eyebrow { display: flex; align-items: center; gap: 7px; font-size: 8px; letter-spacing: 1.7px; color: #e4dcff; }
+.launch-eyebrow > span { width: 5px; height: 5px; border-radius: 50%; background: #c6f5dd; }
+.concept-launch .launch-hero h1 { font-size: clamp(27px, 2.8vw, 39px); font-weight: 600; line-height: 1.35; letter-spacing: -1.4px; margin: 16px 0 8px; color: #fff; }
+.concept-launch .launch-hero h1 > span { display: block; color: #e1dbff; }
+.concept-launch .launch-hero p { color: #e9e3ff; font-size: 11px; margin: 0 0 21px; }
+.concept-launch .launch-hero .primary { color: #5a49c7; background: #fff; border: 0; box-shadow: none; padding: 11px 14px; font-size: 11px; border-radius: 10px; }
+.launch-hero-art { position: absolute; right: 30px; top: 50%; width: 145px; height: 160px; transform: translateY(-50%); }
+.launch-art-tile { position: absolute; display: grid; place-items: center; width: 99px; height: 109px; border-radius: 26px; border: 1px solid #ffffff55; box-shadow: 0 16px 30px #32288225; }
+.art-tile-back { right: 0; top: 0; background: #b5a7ff66; transform: rotate(17deg); color: #eeeaff; }
+.art-tile-front { bottom: 0; left: 0; background: #efebff; color: #7a65e1; transform: rotate(-13deg); }
+.launch-art-dot { position: absolute; width: 11px; height: 11px; background: #c6f5dd; border-radius: 4px; transform: rotate(20deg); }
+.dot-one { left: 0; top: 0; }.dot-two { right: -6px; bottom: 0; width: 7px; height: 7px; background: #e9d3ff; }
+.concept-launch .overview { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0; }
+.concept-launch .stat-card { padding: 18px; border-radius: 20px; box-shadow: none; background: var(--panel); gap: 12px; }
+.concept-launch .stat-card:first-child { grid-column: 1 / -1; }
+.concept-launch .stat-card:not(:first-child) { display: block; }
+.concept-launch .stat-icon { width: 37px; height: 37px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); box-shadow: none; }
+.concept-launch .stat-card:not(:first-child) .stat-icon { display: none; }
+.concept-launch .stat-card strong { font-size: 27px; font-weight: 650; margin-top: 3px; }
+.concept-launch .stat-card strong small { display: none; }
+.concept-launch .stat-arrow, .concept-launch .stat-indicator { display: none; }
+.concept-launch .stat-card > div:not(.stat-icon) > span { font-size: 10px; }
+.concept-launch .section-title h2 { font-size: 18px; font-weight: 600; letter-spacing: -.5px; }
+.concept-launch .section-title > span { background: var(--accent-soft); color: var(--accent); border: 0; }
+.concept-launch .filter-toolbar { margin-bottom: 24px; }
+.concept-launch .search-box { background: var(--panel); border-radius: 12px; box-shadow: none; height: 45px; }
+.concept-launch .select-wrap, .concept-launch .view-toggle { background: var(--panel); border-radius: 11px; }
+.concept-launch .project-grid { gap: 22px; }
+.concept-launch .project-card { display: flex; flex-direction: column; position: relative; padding: 21px 21px 0; border: 1px solid var(--line); border-radius: 21px; box-shadow: var(--shadow-soft); background: var(--panel); transition: border-color .2s, transform .2s; }
+.concept-launch .project-card:hover { transform: translateY(-3px); border-color: var(--line-strong); box-shadow: var(--shadow); }
+.launch-card-head { display: flex; align-items: center; gap: 13px; padding-right: 0; margin-bottom: 16px; min-width: 0; }
+.launch-app-emblem { display: grid; place-items: center; flex-shrink: 0; width: 54px; height: 54px; background: var(--surface-soft); border: 1px solid var(--line); border-radius: 17px; overflow: hidden; color: var(--accent); font-size: 23px; }
+.concept-launch .project-app-icon { width: 100%; height: 100%; object-fit: contain; border: 0; border-radius: 14px; margin: 0; padding: 5px; box-shadow: none; }
+.concept-launch .card-type-row { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0; }
+.concept-launch .card-type-row > span:last-child:not(.project-kind) { font-size: 8px; letter-spacing: 1px; color: var(--faint); }
+.concept-launch .project-kind { background: var(--accent-soft); color: var(--accent); border: 0; border-radius: 6px; font-size: 9px; padding: 4px 7px; }
+.concept-launch .cover-button { position: relative; padding: 0; order: 2; width: 100%; border: 1px solid var(--line); border-radius: 11px; overflow: hidden; margin-top: 14px; }
+.concept-launch .cover { height: 102px; border-radius: 10px; }
+.concept-launch .cover-browser-bar { height: 17px; padding-inline: 7px; }
+.concept-launch .cover-browser-bar span { font-size: 5px; }
+.concept-launch .cover-word { font-size: 14px; top: 70px; }
+.concept-launch .cover-word > span { display: none; }
+.concept-launch .cover-object { top: 13px; width: 45px; height: 45px; }
+.concept-launch .cover-symbol, .concept-launch .cover-object-back { border-radius: 12px; }
+.concept-launch .cover-symbol svg { width: 25px; height: 25px; }
+.concept-launch .cover-floor { top: 61px; width: 45px; }
+.launch-screen-label { position: absolute; bottom: 7px; right: 7px; display: flex; align-items: center; gap: 7px; background: #171c2dd9; color: #fff; border: 1px solid #ffffff26; padding: 5px 7px; border-radius: 6px; font-size: 8px; backdrop-filter: blur(8px); }
+.concept-launch .card-body { display: contents; }
+.concept-launch .card-heading { order: 0; }
+.concept-launch .project-title { font-size: 17px; font-weight: 650; }
+.concept-launch .card-description { order: 0; height: 42px; font-size: 11px; line-height: 1.9; margin: 9px 0 12px; }
+.concept-launch .tags { order: 1; }
+.concept-launch .tags > span { font-size: 8px; padding: 4px 7px; border-radius: 5px; background: var(--surface-soft); border: 0; }
+.concept-launch .card-footer { order: 3; margin-top: 14px; min-height: 45px; }
+.concept-launch .card-open { font-size: 10px; }
+.concept-launch .online-badge, .concept-launch .run-badge { font-size: 9px; }
+.concept-launch .card-new-tab-row { order: 4; padding-bottom: 17px; }
+.concept-launch .card-new-tab { min-height: 36px; font-size: 10px; border-radius: 9px; color: var(--accent); background: var(--accent-soft); border-color: transparent; }
+.concept-launch .card-download { border-radius: 9px; font-size: 9px; }
+.concept-launch .add-project-card { border: 1px dashed var(--line-strong); background: transparent; border-radius: 21px; min-height: 365px; box-shadow: none; }
+.concept-launch .add-project-card > span { background: var(--accent-soft); color: var(--accent); box-shadow: none; border: 0; transform: none; border-radius: 17px; }
+.concept-launch .primary { background: var(--primary); color: var(--primary-ink); box-shadow: none; border: 0; border-radius: 10px; }
+.concept-launch .primary:hover:not(:disabled) { background: var(--primary-hover); box-shadow: none; }
+.concept-launch .secondary { border-radius: 10px; box-shadow: none; }
+.concept-launch .theme-picker { box-shadow: none; border-radius: 11px; }
+.concept-launch .theme-picker button { border-radius: 8px; }
+.concept-launch .modal { border-radius: 20px; }
+.concept-launch .page-footer { font-size: 8px; letter-spacing: 1px; margin-top: 35px; }
+.launch-footer-dot { color: var(--accent); font-size: 6px; margin: 0 8px; }
+.concept-launch .toast { left: calc(50% + 44px); }
+.concept-launch .project-list { grid-template-columns: 1fr; }
+.concept-launch .project-list .project-card { display: grid; grid-template-columns: 68px minmax(0, 1fr) 170px; gap: 0 15px; padding: 19px; }
+.concept-launch .project-list .launch-card-head { grid-column: 1; grid-row: 1 / 4; display: block; margin: 0; }
+.concept-launch .project-list .card-type-row { margin-top: 10px; }
+.concept-launch .project-list .card-type-row > span:last-child:not(.project-kind) { display: none; }
+.concept-launch .project-list .cover-button { grid-column: 3; grid-row: 1 / 4; width: 100%; margin: 0; }
+.concept-launch .project-list .cover { height: 100%; min-height: 115px; }
+.concept-launch .project-list .card-heading, .concept-launch .project-list .card-description, .concept-launch .project-list .tags { grid-column: 2; }
+.concept-launch .project-list .card-description { height: auto; margin: 7px 0; }
+.concept-launch .project-list .card-footer { grid-column: 2; margin: 9px 0 0; }
+.concept-launch .project-list .card-new-tab-row { grid-column: 3; padding: 8px 0 0; }
+.concept-launch .project-list .add-project-card { min-height: 100px; }
+@media (max-width: 1180px) {
+  .launch-hero-art { right: -25px; opacity: .45; }
+  .launch-hero-copy { max-width: 90%; }
+  .concept-launch .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .concept-launch .project-list { grid-template-columns: 1fr; }
+  .launch-dashboard { grid-template-columns: minmax(0, 1.5fr) minmax(230px, 1fr); }
+}
+@media (max-width: 850px) {
+  .concept-launch { --rail-width: 74px; }
+  .launch-rail { padding-inline: 7px; }
+  .launch-toolbar { padding: 22px 23px 17px; }
+  .concept-launch main { padding: 10px 23px 0; }
+  .launch-dashboard { grid-template-columns: 1fr; gap: 15px; }
+  .concept-launch .launch-hero { min-height: 220px; padding: 27px; }
+  .launch-hero-art { right: 30px; opacity: 1; }
+  .concept-launch .overview { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .concept-launch .stat-card:first-child { grid-column: auto; }
+  .concept-launch .stat-card { display: block; padding: 15px; }
+  .concept-launch .stat-card .stat-icon { display: none; }
+  .launch-concept-number { display: none; }
+  .launch-toolbar-actions { gap: 10px; }
+  .concept-launch .project-card { padding: 17px 17px 0; }
+}
+@media (max-width: 600px) {
+  .concept-launch .main-shell { margin-left: 0; width: 100%; padding-bottom: 80px; }
+  .launch-rail { inset: auto 0 0; width: 100%; height: 71px; padding: 0 7px max(0px, env(safe-area-inset-bottom)); border-right: 0; border-top: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(18px); }
+  .launch-mark, .launch-rail-help { display: none !important; }
+  .launch-navigation { display: flex; flex-direction: row; gap: 1px; margin: 0; height: 100%; }
+  .launch-nav-item { min-height: 0; border-radius: 12px; gap: 4px; padding: 7px 1px; margin: 5px 0; min-width: 0; }
+  .launch-nav-item svg { width: 18px; height: 18px; }
+  .launch-nav-item span { font-size: 8px; white-space: nowrap; }
+  .launch-nav-item small { font-size: 7px; top: 4px; right: 3px; }
+  .launch-toolbar { padding: 22px 18px 17px; }
+  .launch-toolbar-brand { font-size: 21px; }.launch-toolbar-brand > span { font-size: 9px; }
+  .launch-toolbar-actions { gap: 6px; }.launch-avatar { display: none; }
+  .concept-launch main { padding: 8px 18px 0; }
+  .concept-launch .launch-hero { min-height: 230px; padding: 25px; border-radius: 21px; }
+  .concept-launch .launch-hero h1 { font-size: 30px; max-width: 240px; }
+  .concept-launch .launch-hero p { font-size: 10px; max-width: 215px; line-height: 1.9; }
+  .launch-hero-art { right: -32px; transform: translateY(-43%) scale(.72); opacity: .45; }
+  .launch-eyebrow { font-size: 7px; letter-spacing: 1px; }
+  .launch-dashboard { margin-bottom: 26px; }
+  .concept-launch .overview { gap: 9px; }
+  .concept-launch .stat-card { padding: 13px 11px; border-radius: 15px; }
+  .concept-launch .stat-card > div:not(.stat-icon) > span { font-size: 9px; }
+  .concept-launch .stat-card strong { font-size: 26px; }
+  .concept-launch .section-title h2 { font-size: 15px; }
+  .concept-launch .project-grid { grid-template-columns: 1fr; gap: 18px; }
+  .concept-launch .project-card { padding: 21px 21px 0; }
+  .concept-launch .cover { height: 112px; }
+  .concept-launch .project-title { font-size: 18px; }
+  .concept-launch .card-description { font-size: 12px; height: 45px; }
+  .concept-launch .card-new-tab { font-size: 11px; min-height: 40px; }
+  .concept-launch .add-project-card { min-height: 210px; }
+  .concept-launch .page-footer { font-size: 7px; gap: 10px; }
+  .concept-launch .toast { left: 50%; bottom: 84px; }
+  .concept-launch .project-list .project-card { grid-template-columns: 48px minmax(0, 1fr); gap: 0 12px; padding: 15px; }
+  .concept-launch .project-list .launch-app-emblem { width: 45px; height: 45px; border-radius: 13px; }
+  .concept-launch .project-list .project-kind { font-size: 7px; padding: 3px; }
+  .concept-launch .project-list .card-heading { min-width: 0; }
+  .concept-launch .project-list .project-title { font-size: 13px; }
+  .concept-launch .project-list .cover-button { grid-column: 2; grid-row: auto; margin-top: 12px; }
+  .concept-launch .project-list .cover { height: 90px; min-height: 90px; }
+  .concept-launch .project-list .card-new-tab-row { grid-column: 2; }
+  .concept-launch .project-list .card-description { font-size: 10px; }
+  .concept-launch .project-list .card-new-tab { font-size: 9px; }
+}
+@media (max-width: 359px) {
+  .launch-toolbar-actions > .icon-button { display: none; }
+  .concept-launch main { padding-inline: 13px; }
+  .launch-toolbar { padding-inline: 13px; }
+  .concept-launch .launch-hero { padding-inline: 20px; }
+  .concept-launch .launch-hero h1 { font-size: 27px; }
+  .concept-launch .sort-wrap { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .concept-launch *, .concept-launch *::before, .concept-launch *::after { animation: none !important; transition: none !important; }
+}

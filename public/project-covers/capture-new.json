@@ -1,0 +1,23 @@
+[
+  {
+    "slug": "shwe-flash",
+    "captured": true,
+    "source": "http://127.0.0.1:4402",
+    "title": "HSK Shwe Flash",
+    "capturedAt": "2026-12-10T08:55:12.682Z"
+  },
+  {
+    "slug": "bedscale",
+    "captured": true,
+    "source": "http://127.0.0.1:4402",
+    "title": "BedScale",
+    "capturedAt": "2026-12-10T08:55:14.117Z"
+  },
+  {
+    "slug": "fall-detection",
+    "captured": true,
+    "source": "http://127.0.0.1:4402",
+    "title": "ตรวจจับคนและการล้ม",
+    "capturedAt": "2026-12-10T08:55:16.122Z"
+  }
+]

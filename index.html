@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f2f4fb" />
+    <script>
+      (() => {
+        let preference = 'system';
+        try { preference = localStorage.getItem('project-hub-theme') || 'system'; } catch {}
+        const theme = preference === 'light' || preference === 'dark'
+          ? preference : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0d101b' : '#f2f4fb';
+      })();
+    </script>
+    <meta name="description" content="พื้นที่ส่วนตัวสำหรับรวมและเปิดโปรเจกต์ออนไลน์และในเครื่อง" />
+    <title>Project Hub — Your creative workspace</title>
+    <link rel="icon" href="/favicon.ico?v=launchpad" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/icon-32.png?v=launchpad" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=launchpad" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=launchpad" sizes="180x180" />
+  </head>
+  <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+</html>

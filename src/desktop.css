@@ -1,0 +1,153 @@
+/* Direction 04: a personal desktop, translucent app tiles and floating dock. */
+:root {
+  --bg: #e5eef8; --panel: #f8fbff; --surface: #fff;
+  --surface-soft: #e6edf6; --surface-hover: #dce7f5;
+  --ink: #23354e; --muted: #59708c; --faint: #6a7f99;
+  --line: #c8d7e8; --line-strong: #9eb8d5;
+  --accent: #2876ac; --accent-soft: #dceefb;
+  --primary: #236fa6; --primary-hover: #195c90;
+  --glass: #f5faffdb; --shadow: 0 16px 40px #234e7814;
+}
+:root[data-theme='dark'] {
+  --bg: #10182b; --panel: #19263d; --surface: #1e2d46;
+  --surface-soft: #283953; --surface-hover: #344a67;
+  --ink: #edf5ff; --muted: #a4b9d4; --faint: #91aac9;
+  --line: #354b69; --line-strong: #57769c;
+  --accent: #8acdf7; --accent-soft: #213f59;
+  --primary: #367fb2; --primary-hover: #4593ca;
+  --glass: #14243be8; --shadow: 0 16px 40px #00000025;
+}
+.concept-desktop { min-height: 100vh; padding-bottom: 115px; background: radial-gradient(ellipse at 78% 10%, #68b8e82b, transparent 43%), radial-gradient(ellipse at 5% 65%, #9b8ee725, transparent 50%); background-attachment: fixed; }
+.concept-desktop .main-shell { margin: 0; width: 100%; }
+.concept-desktop .launch-toolbar { max-width: none; margin: 0; padding: 15px 34px; border-bottom: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(20px); }
+.concept-desktop .launch-toolbar-brand { font-size: 17px; letter-spacing: -.6px; }
+.concept-desktop .launch-toolbar-brand > span { display: inline; margin: 0 0 0 14px; font-size: 7px; letter-spacing: 1.5px; }
+.concept-desktop .launch-toolbar-actions { gap: 16px; }
+.concept-desktop main { max-width: 1320px; padding: 45px 38px 0; }
+.concept-desktop .launch-rail { inset: auto auto 20px 50%; transform: translateX(-50%); width: auto; height: 77px; flex-direction: row; gap: 12px; border: 1px solid var(--line); background: var(--glass); padding: 8px 12px; border-radius: 23px; box-shadow: 0 15px 40px #132b4d25, inset 0 1px #ffffff30; backdrop-filter: blur(24px); }
+.concept-desktop .launch-mark { width: 44px; height: 45px; border-radius: 13px; box-shadow: none; flex-shrink: 0; }
+.concept-desktop .launch-navigation { display: flex; flex-direction: row; gap: 5px; margin: 0; width: auto; height: 100%; }
+.concept-desktop .launch-nav-item { width: 59px; min-height: 0; border-radius: 12px; padding: 5px; gap: 5px; }
+.concept-desktop .launch-nav-item span { font-size: 8px; }
+.concept-desktop .launch-nav-item small { top: 2px; right: 3px; font-size: 7px; }
+.concept-desktop .launch-nav-item svg { width: 20px; height: 20px; }
+.concept-desktop .launch-nav-active { background: var(--surface); box-shadow: 0 3px 8px #102d4c10; }
+.concept-desktop .launch-rail-help { display: none; }
+.concept-desktop .launch-dashboard { display: flex; gap: 25px; align-items: flex-end; justify-content: space-between; margin-bottom: 37px; }
+.concept-desktop .launch-hero { display: block; min-height: 0; padding: 0; background: none; border-radius: 0; overflow: visible; }
+.concept-desktop .launch-hero h1 { font-size: 43px; letter-spacing: -1.5px; font-weight: 500; margin: 13px 0 10px; color: var(--ink); }
+.concept-desktop .launch-hero h1 > span { display: inline; margin-left: 10px; color: var(--muted); }
+.concept-desktop .launch-hero p { color: var(--muted); margin-bottom: 0; font-size: 12px; }
+.concept-desktop .launch-hero-copy { max-width: none; padding-bottom: 48px; }
+.concept-desktop .launch-eyebrow { color: var(--accent); font-size: 8px; letter-spacing: 2px; }
+.concept-desktop .launch-hero .add-main { position: absolute; bottom: 0; left: 0; background: var(--glass); border: 1px solid var(--line); color: var(--ink); border-radius: 8px; padding: 8px 12px; font-size: 10px; }
+.concept-desktop .overview { display: flex; gap: 18px; flex-shrink: 0; padding-bottom: 5px; }
+.concept-desktop .stat-card, .concept-desktop .stat-card:not(:first-child) { display: block; border: 0; border-radius: 0; background: none; padding: 0 15px 0 0; }
+.concept-desktop .stat-card + .stat-card { border-left: 1px solid var(--line); padding-left: 18px; }
+.concept-desktop .stat-card .stat-icon { display: none; }
+.concept-desktop .stat-card strong { font-size: 28px; font-weight: 400; }
+.concept-desktop .stat-card > div:not(.stat-icon) > span { font-size: 9px; }
+.concept-desktop .section-title h2 { font-size: 13px; font-weight: 500; }
+.concept-desktop .filter-toolbar { margin-bottom: 22px; }
+.concept-desktop .search-box { max-width: 440px; background: var(--glass); border-color: var(--line); height: 40px; }
+.concept-desktop .filter-controls { margin-left: auto; }
+.concept-desktop .select-wrap, .concept-desktop .view-toggle { background: var(--glass); border-color: var(--line); height: 40px; border-radius: 9px; }
+.concept-desktop .project-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px; }
+.concept-desktop .project-card { padding: 20px 17px 0; border: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(14px); border-radius: 15px; box-shadow: inset 0 1px #ffffff25, 0 6px 22px #17335308; }
+.concept-desktop .project-card:hover { transform: translateY(-4px); }
+.concept-desktop .launch-card-head { flex-direction: column; align-items: center; gap: 10px; margin: 0 0 11px; }
+.concept-desktop .launch-app-emblem { width: 65px; height: 65px; background: var(--surface); border-radius: 18px; box-shadow: 0 6px 13px #112c4c19; border-color: var(--line); }
+.concept-desktop .project-app-icon { padding: 8px; border-radius: 17px; }
+.concept-desktop .card-type-row { align-items: center; }
+.concept-desktop .card-type-row > span:last-child:not(.project-kind) { display: none; }
+.concept-desktop .project-kind { font-size: 8px; background: var(--surface-soft); color: var(--muted); }
+.concept-desktop .card-title-row { position: relative; justify-content: center; }
+.concept-desktop .project-title { font-size: 16px; text-align: center; padding: 3px 0; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.concept-desktop .card-top-actions { position: absolute; right: -7px; top: -105px; gap: 0; }
+.concept-desktop .card-top-actions .icon-button { min-width: 23px; width: 23px; padding: 3px; }
+.concept-desktop .card-top-actions svg { width: 12px; }
+.concept-desktop .card-description { font-size: 10px; height: 37px; text-align: center; line-height: 1.8; margin: 6px 0 9px; }
+.concept-desktop .tags { justify-content: center; gap: 5px; }
+.concept-desktop .tags > span { font-size: 7px; padding: 3px 5px; background: none; color: var(--faint); }
+.concept-desktop .cover-button { margin-top: 10px; border-radius: 7px; }
+.concept-desktop .cover { height: 72px; border-radius: 6px; }
+.concept-desktop .cover-browser-bar { height: 13px; }
+.concept-desktop .cover-browser-bar span { font-size: 4px; }
+.concept-desktop .launch-screen-label { font-size: 6px; padding: 3px 5px; bottom: 4px; right: 4px; }
+.concept-desktop .cover-object { width: 32px; height: 32px; top: 7px; }
+.concept-desktop .cover-symbol svg { width: 19px; height: 19px; }
+.concept-desktop .cover-word { font-size: 10px; top: 46px; }
+.concept-desktop .cover-floor { top: 37px; }
+.concept-desktop .card-footer { min-height: 35px; margin-top: 9px; gap: 3px; }
+.concept-desktop .card-status { gap: 3px; flex-wrap: wrap; }
+.concept-desktop .card-open, .concept-desktop .run-badge, .concept-desktop .online-badge { font-size: 8px; }
+.concept-desktop .card-launch { gap: 4px; }
+.concept-desktop .card-open svg { width: 10px; height: 10px; }
+.concept-desktop .card-download { font-size: 8px; padding: 4px; }
+.concept-desktop .card-new-tab-row { padding-bottom: 13px; }
+.concept-desktop .card-new-tab { min-height: 30px; border-radius: 6px; font-size: 8px; background: var(--surface-soft); color: var(--ink); }
+.concept-desktop .card-new-tab svg { width: 10px; }
+.concept-desktop .add-project-card { min-height: 300px; border-radius: 15px; background: #ffffff06; }
+.concept-desktop .add-project-card strong { font-size: 11px; }
+.concept-desktop .add-project-card p, .concept-desktop .add-project-card small { font-size: 9px; }
+.concept-desktop .page-footer { font-size: 7px; opacity: .8; }
+.concept-desktop .modal { border-radius: 12px; box-shadow: 0 30px 110px #00000055; border: 1px solid var(--line-strong); }
+.concept-desktop .modal-header { background: var(--surface-soft); }
+.concept-desktop .toast { left: 50%; bottom: 112px; }
+.concept-desktop .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.concept-desktop .project-list .project-card { display: flex; padding: 20px 17px 0; gap: 0; }
+.concept-desktop .project-list .launch-card-head { display: flex; margin-bottom: 11px; }
+.concept-desktop .project-list .cover-button { width: 100%; margin-top: 10px; }
+.concept-desktop .project-list .cover { min-height: 95px; height: 95px; }
+.concept-desktop .project-list .card-description { height: 37px; }
+.concept-desktop .project-list .card-new-tab-row { padding: 0 0 13px; }
+.concept-desktop .project-list .add-project-card { min-height: 300px; }
+@media (max-width: 1100px) {
+  .concept-desktop .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .concept-desktop .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .concept-desktop .launch-dashboard { align-items: flex-start; flex-direction: column; gap: 25px; }
+}
+@media (max-width: 700px) {
+  .concept-desktop main { padding: 28px 20px 0; }
+  .concept-desktop .launch-toolbar { padding: 14px 20px; }
+  .concept-desktop .launch-toolbar-brand > span { display: none; }
+  .concept-desktop .launch-hero h1 { font-size: 33px; }
+  .concept-desktop .launch-hero p { font-size: 10px; }
+  .concept-desktop .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .concept-desktop .project-card { padding: 19px 11px 0; }
+  .concept-desktop .card-top-actions { right: -4px; }
+  .concept-desktop .launch-rail { width: calc(100% - 28px); max-width: 510px; bottom: 12px; height: 67px; border-radius: 19px; padding: 6px; gap: 0; }
+  .concept-desktop .launch-mark { display: none; }
+  .concept-desktop .launch-navigation { width: 100%; gap: 1px; }
+  .concept-desktop .launch-nav-item { flex: 1; width: auto; margin: 0; min-width: 0; padding-inline: 1px; }
+  .concept-desktop .launch-nav-item span { font-size: 7px; }
+  .concept-desktop .launch-nav-item svg { width: 17px; height: 17px; }
+  .concept-desktop .launch-nav-item small { font-size: 6px; right: 1px; }
+  .concept-desktop .project-title { font-size: 13px; }
+  .concept-desktop .project-kind { font-size: 7px; padding: 3px 4px; }
+  .concept-desktop .card-description { font-size: 9px; height: 33px; }
+  .concept-desktop .card-footer { flex-wrap: wrap; padding: 7px 0; gap: 6px; }
+  .concept-desktop .card-launch { margin-left: auto; }
+  .concept-desktop .card-new-tab { font-size: 7px; padding: 5px 3px; gap: 4px; }
+  .concept-desktop .card-new-tab svg { width: 9px; }
+  .concept-desktop .cover { height: 65px; }
+  .concept-desktop .add-project-card { min-height: 300px; padding: 15px; }
+  .concept-desktop .add-project-card strong { font-size: 10px; }
+  .concept-desktop .add-project-card p { font-size: 8px; }
+  .concept-desktop .page-footer { gap: 12px; font-size: 6px; }
+  .concept-desktop .toast { bottom: 92px; }
+  .concept-desktop .project-list { grid-template-columns: 1fr; }
+  .concept-desktop .project-list .project-title { font-size: 16px; }
+  .concept-desktop .project-list .card-description { font-size: 11px; height: auto; }
+  .concept-desktop .project-list .card-new-tab { font-size: 10px; }
+}
+@media (max-width: 359px) {
+  .concept-desktop main { padding-inline: 12px; }
+  .concept-desktop .launch-toolbar { padding-inline: 14px; }
+  .concept-desktop .launch-concept-number { display: none; }
+  .concept-desktop .launch-hero h1 { font-size: 28px; }
+  .concept-desktop .project-title { font-size: 11px; }
+  .concept-desktop .project-card { padding-inline: 9px; }
+  .concept-desktop .card-top-actions .icon-button { min-width: 19px; width: 19px; }
+  .concept-desktop .card-new-tab svg:last-child { display: none; }
+}

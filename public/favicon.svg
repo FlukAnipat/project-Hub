@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="body" x1="8" y1="3" x2="53" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#a194ff"/>
+      <stop offset=".48" stop-color="#7965ed"/>
+      <stop offset="1" stop-color="#5540bc"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="10" y1="3" x2="52" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e2dcff"/>
+      <stop offset="1" stop-color="#6751d2"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="18" y1="14" x2="46" y2="49" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#ded8ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="5" width="60" height="57" rx="17" fill="#49349f"/>
+  <rect x="2.5" y="2.5" width="59" height="57" rx="17" fill="url(#body)" stroke="url(#rim)"/>
+  <path d="M14 8c-4 0-6 3-6 7" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
+  <g fill="#39267e" opacity=".28" transform="translate(0 2)">
+    <rect x="15" y="14" width="15" height="15" rx="4"/>
+    <rect x="35" y="14" width="14" height="21" rx="4"/>
+    <rect x="15" y="34" width="15" height="15" rx="4"/>
+    <rect x="35" y="40" width="14" height="9" rx="3"/>
+  </g>
+  <g fill="url(#tile)">
+    <rect x="15" y="14" width="15" height="15" rx="4"/>
+    <rect x="35" y="14" width="14" height="21" rx="4"/>
+    <rect x="15" y="34" width="15" height="15" rx="4"/>
+  </g>
+  <rect x="35" y="40" width="14" height="9" rx="3" fill="#d2f3dc"/>
+</svg>
